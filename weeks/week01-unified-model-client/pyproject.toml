@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-engineering-roadmap"
+version = "0.1.0"
+description = "Week 1: a provider-neutral streaming chat client"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.27,<1",
+    "openai>=1.50,<3",
+    "pydantic>=2.8,<3",
+    "pydantic-settings>=2.4,<3",
+    "rich>=13.8,<15",
+    "tenacity>=9,<10",
+    "typer>=0.12,<1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11,<2",
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=0.24,<2",
+    "respx>=0.21,<1",
+    "ruff>=0.6,<1",
+]
+
+[project.scripts]
+ai-lab = "ai_lab.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_lab"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: requires a real external service and RUN_LIVE_TESTS=1",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
